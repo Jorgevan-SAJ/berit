@@ -137,7 +137,24 @@ async function confirmarCompra(productId, token, accessToken) {
   }
   return true;
 }
+// GET de diagnóstico — só para verificação no navegador.
+// Não valida compra nenhuma: apenas informa se a rota está publicada
+// e se as credenciais do Google foram cadastradas.
+export async function GET() {
+  const temEmail = Boolean(process.env.GOOGLE_SA_EMAIL);
+  const temChave = Boolean(process.env.GOOGLE_SA_KEY);
 
+  return responder({
+    ok: true,
+    rota: 'validar',
+    metodoDeValidacao: 'POST',
+    credenciais: temEmail && temChave ? 'configuradas' : 'ausentes',
+    detalhe: {
+      GOOGLE_SA_EMAIL: temEmail ? 'presente' : 'faltando',
+      GOOGLE_SA_KEY: temChave ? 'presente' : 'faltando',
+    },
+  });
+}
 export async function POST(request) {
   let corpo;
   try {
