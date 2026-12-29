@@ -20,6 +20,21 @@ const COR_CREME = '#FAF6EF';
 const COR_BORDA = '#E3DED3';
 
 const estilos = {
+  // Recursos exibidos por plano. O Multimídia é exclusivo do Plus.
+const RECURSOS = {
+  essencial: [
+    'Membros e perfis de acesso',
+    'Agenda e eventos',
+    'Notificações push da agenda',
+  ],
+  plus: [
+    'Tudo do Essencial',
+    'Tesouraria com consolidação e auditoria',
+    'Conselho Fiscal em modo consulta',
+    'Relatórios em PDF e Excel',
+    'Bloco Multimídia completo',
+  ],
+};
   pagina: {
     minHeight: '100vh',
     background: COR_CREME,
