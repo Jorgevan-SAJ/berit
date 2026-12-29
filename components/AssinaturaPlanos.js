@@ -19,8 +19,7 @@ const COR_DOURADO = '#D9A441';
 const COR_CREME = '#FAF6EF';
 const COR_BORDA = '#E3DED3';
 
-const estilos = {
-  // Recursos exibidos por plano. O Multimídia é exclusivo do Plus.
+// Recursos exibidos por plano. O Multimídia é exclusivo do Plus.
 const RECURSOS = {
   essencial: [
     'Membros e perfis de acesso',
@@ -35,6 +34,8 @@ const RECURSOS = {
     'Bloco Multimídia completo',
   ],
 };
+
+const estilos = {
   pagina: {
     minHeight: '100vh',
     background: COR_CREME,
@@ -79,6 +80,8 @@ const RECURSOS = {
     fontSize: '12px',
     fontWeight: 600,
   },
+  lista: { margin: '4px 0 8px', paddingLeft: '18px', fontSize: '14px', lineHeight: 1.7, color: '#4A5868' },
+  itemLista: { marginBottom: '2px' },
   botao: {
     marginTop: '8px',
     width: '100%',
@@ -132,9 +135,8 @@ export default function AssinaturaPlanos() {
 
       // Se o usuário já assinou, evita oferecer de novo
       const compras = await listarCompras();
-      const ativa = compras.find((c) => c.chave && c.chave.startsWith('essencial'))
-        || compras.find((c) => c.chave);
-      if (ativo) setAssinaturaAtiva(ativa || null);
+      const ativa = compras.find((c) => c.chave) || null;
+      if (ativo) setAssinaturaAtiva(ativa);
       if (ativo) setCarregando(false);
     }
 
@@ -160,7 +162,6 @@ export default function AssinaturaPlanos() {
     }
 
     // Envia o recibo ao servidor para validação.
-    // A rota /api/assinatura/validar é criada no próximo passo.
     try {
       const resposta = await fetch('/api/assinatura/validar', {
         method: 'POST',
@@ -200,8 +201,9 @@ export default function AssinaturaPlanos() {
       <div style={estilos.container}>
         <h1 style={estilos.titulo}>Escolha seu plano</h1>
         <p style={estilos.subtitulo}>
-          O Berit é gratuito para igrejas de até 30 membros. Os planos pagos liberam
-          agenda, multimídia, relatórios e o restante dos módulos de gestão.
+          O Berit é gratuito para igrejas de até 30 membros, com rol de membros e perfis de
+          acesso. O Essencial acrescenta a Agenda e Eventos. O Plus reúne todos os módulos,
+          incluindo tesouraria, relatórios e o Bloco Multimídia.
         </p>
 
         {!noApp && (
@@ -243,6 +245,17 @@ export default function AssinaturaPlanos() {
                       30 dias grátis para novos assinantes
                     </span>
                   )}
+
+                  {(() => {
+                    const plano = produto.plano || (chave.startsWith('plus') ? 'plus' : 'essencial');
+                    return (
+                      <ul style={estilos.lista}>
+                        {RECURSOS[plano].map((item) => (
+                          <li key={item} style={estilos.itemLista}>{item}</li>
+                        ))}
+                      </ul>
+                    );
+                  })()}
 
                   <button
                     type="button"
